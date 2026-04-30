@@ -1,6 +1,11 @@
 import axios from 'axios'
 
-const api = axios.create({ baseURL: '/api', timeout: 15000 })
+//const api = axios.create({ baseURL: '/api', timeout: 15000 })
+
+const api = axios.create({
+  baseURL: 'https://solar-tracking-website.onrender.com/api',
+  timeout: 15000,
+})
 
 api.interceptors.request.use(config => {
   const token = localStorage.getItem('solar_token')
